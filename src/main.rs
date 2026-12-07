@@ -33,6 +33,8 @@ async fn create_new_answer() -> Answer {
         YES_NO[index]
     };
 
+    rocket::info!("Created a new answer: {}", answer);
+
     // Get a gif from Giphy
     let url = format!(
         "https://api.giphy.com/v1/gifs/random?api_key={}&tag={}",
