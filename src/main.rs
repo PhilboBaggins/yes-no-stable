@@ -18,6 +18,12 @@ lazy_static! {
     static ref GIPHY_API_KEY: String = include_str!("giphy-api-key.txt").trim().to_string();
 }
 
+fn get_timestamp() -> String {
+    time::OffsetDateTime::now_utc()
+        .format(&time::format_description::well_known::Rfc3339)
+        .unwrap_or_else(|_| "Could not format time".to_string())
+}
+
 #[derive(Serialize, Clone)]
 #[serde(crate = "rocket::serde")]
 struct Answer {
@@ -33,7 +39,7 @@ async fn create_new_answer() -> Answer {
         YES_NO[index]
     };
 
-    rocket::info!("Created a new answer: {}", answer);
+    rocket::info!("{} Created a new answer: {}", get_timestamp(), answer);
 
     // Get a gif from Giphy
     let url = format!(
@@ -103,7 +109,12 @@ fn redirect_to_rand_answer() -> Redirect {
 //#[allow(unused_variables)]
 #[get("/<path..>")]
 fn catch_all(path: std::path::PathBuf, client_ip: std::net::IpAddr) {
-    rocket::info!("{} GET \"/{}\"", client_ip, path.display(),);
+    rocket::info!(
+        "{} {} GET \"/{}\"",
+        get_timestamp(),
+        client_ip,
+        path.display(),
+    );
 }
 
 #[launch]
