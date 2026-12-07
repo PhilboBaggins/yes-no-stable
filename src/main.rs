@@ -100,10 +100,16 @@ fn redirect_to_rand_answer() -> Redirect {
     Redirect::to(format!("/ans/{}", key))
 }
 
+//#[allow(unused_variables)]
+#[get("/<path..>")]
+fn catch_all(path: std::path::PathBuf, client_ip: std::net::IpAddr) {
+    rocket::info!("{} GET \"/{}\"", client_ip, path.display(),);
+}
+
 #[launch]
 fn rocket() -> _ {
     rocket::build().mount(
         "/",
-        routes![api_answer, html_answer, redirect_to_rand_answer],
+        routes![api_answer, html_answer, redirect_to_rand_answer, catch_all],
     )
 }
