@@ -83,7 +83,7 @@ async fn api_answer(key: &str) -> Json<Answer> {
     Json(get_or_create_answer(key).await)
 }
 
-#[get("/<key>")]
+#[get("/ans/<key>")]
 async fn html_answer(key: &str) -> RawHtml<String> {
     let answer = get_or_create_answer(key).await;
     let html = include_str!("answer.html")
@@ -97,7 +97,7 @@ async fn html_answer(key: &str) -> RawHtml<String> {
 fn redirect_to_rand_answer() -> Redirect {
     let mut rng = rand::rng();
     let key = rng.random::<u64>().to_string();
-    Redirect::to(format!("/{}", key))
+    Redirect::to(format!("/ans/{}", key))
 }
 
 #[launch]
