@@ -2,7 +2,7 @@
 extern crate rocket;
 
 use lazy_static::lazy_static;
-use rand::Rng;
+use rand::RngExt;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
