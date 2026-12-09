@@ -10,6 +10,7 @@ use rocket::response::content::RawHtml;
 use rocket::response::Redirect;
 use rocket::serde::json::Json;
 use rocket::serde::Serialize;
+use rocket::Request;
 
 const YES_NO: [&str; 2] = ["yes", "no"];
 
@@ -100,25 +101,23 @@ fn redirect_to_rand_answer() -> Redirect {
     Redirect::to(format!("/ans/{}", key))
 }
 
-//#[allow(unused_variables)]
-#[get("/<path..>")]
-fn catch_all(path: std::path::PathBuf, client_ip: std::net::IpAddr) {
-    log::info!(
-        "{} GET \"/{}\"",
-        client_ip,
-        path.display(),
-    );
-}
-
 #[get("/favicon.ico")]
 fn get_favicon() {}
+
+#[catch(404)]
+fn not_found(req: &Request) {
+    log::info!(
+        "{} GET \"{}\"",
+        req.client_ip().unwrap_or_else(|| "unknown".parse().unwrap()),
+        req.uri().path(),
+    );
+}
 
 #[launch]
 fn rocket() -> _ {
     env_logger::init();
 
-    rocket::build().mount(
-        "/",
-        routes![api_answer, html_answer, redirect_to_rand_answer, get_favicon, catch_all],
-    )
+    rocket::build()
+        .mount("/",routes![api_answer, html_answer, redirect_to_rand_answer, get_favicon])
+        .register("/", catchers![not_found])
 }
