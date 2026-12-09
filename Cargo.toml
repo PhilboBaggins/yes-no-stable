@@ -4,8 +4,9 @@ version = "1.1.0"
 edition = "2021"
 
 [dependencies]
+env_logger = "0.11.13"
 lazy_static = "1.5.0"
+log = "0.4.35"
 rand = { version="0.10.4", features=["thread_rng"] }
 reqwest = { version = "0.13.5", features = ["json"] }
 rocket = { version = "0.5.4", features = ["json"] }
-time = "0.3.55"
