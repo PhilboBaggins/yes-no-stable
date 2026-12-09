@@ -106,10 +106,13 @@ fn get_favicon() {}
 
 #[catch(404)]
 fn not_found(req: &Request) {
+    let ip_str = match req.client_ip() {
+        Some(ip) => ip.to_string(),
+        None => "Unknown".to_string(),
+    };
     log::info!(
         "{} GET \"{}\"",
-        req.client_ip()
-            .unwrap_or_else(|| "unknown".parse().unwrap()),
+        ip_str,
         req.uri().path(),
     );
 }
