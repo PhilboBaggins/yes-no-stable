@@ -108,7 +108,8 @@ fn get_favicon() {}
 fn not_found(req: &Request) {
     log::info!(
         "{} GET \"{}\"",
-        req.client_ip().unwrap_or_else(|| "unknown".parse().unwrap()),
+        req.client_ip()
+            .unwrap_or_else(|| "unknown".parse().unwrap()),
         req.uri().path(),
     );
 }
@@ -118,6 +119,14 @@ fn rocket() -> _ {
     env_logger::init();
 
     rocket::build()
-        .mount("/",routes![api_answer, html_answer, redirect_to_rand_answer, get_favicon])
+        .mount(
+            "/",
+            routes![
+                api_answer,
+                html_answer,
+                redirect_to_rand_answer,
+                get_favicon
+            ],
+        )
         .register("/", catchers![not_found])
 }
