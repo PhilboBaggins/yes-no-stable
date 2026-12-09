@@ -110,12 +110,15 @@ fn catch_all(path: std::path::PathBuf, client_ip: std::net::IpAddr) {
     );
 }
 
+#[get("/favicon.ico")]
+fn get_favicon() {}
+
 #[launch]
 fn rocket() -> _ {
     env_logger::init();
 
     rocket::build().mount(
         "/",
-        routes![api_answer, html_answer, redirect_to_rand_answer, catch_all],
+        routes![api_answer, html_answer, redirect_to_rand_answer, get_favicon, catch_all],
     )
 }
